@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Packet Size Calculator</title>
+<style>
+body {
+    font-family: monospace;
+}
+#container {
+    max-width: 500px;
+    margin: 20px;
+}
+input {
+    width: 80px;
+}
+label {
+    display: block;
+    margin-top: 12px;
+}
+</style>
+</head>
+<body>
+<div id="container">
+
+<h2>Packet Size Calculator</h2>
+
+<label>Payload size (bytes):</label>
+<input id="payload" type="number" value="512">
+
+<label>Headers:</label>
+<input type="checkbox" id="eth" checked> Ethernet (14 bytes)<br>
+<input type="checkbox" id="vlan"> VLAN Tag (4 bytes)<br>
+<input type="checkbox" id="ip" checked> IPv4 (20 bytes)<br>
+<input type="checkbox" id="tcp"> TCP (20 bytes)<br>
+<input type="checkbox" id="udp" checked> UDP (8 bytes)<br>
+<input type="checkbox" id="vxlan"> VXLAN (50 bytes)<br>
+<input type="checkbox" id="ipsec"> IPsec ESP (32 bytes)<br>
+
+<br>
+<button onclick="calc()">Calculate</button>
+
+<h3>Result:</h3>
+Total packet size: <span id="total"></span> bytes<br>
+Header overhead: <span id="overhead"></span> bytes
+
+</div>
+
+<script>
+function calc() {
+    let payload = Number(document.getElementById("payload").value);
+    let total = payload;
+
+    function add(checked, bytes) {
+        if (document.getElementById(checked).checked)
+            total += bytes;
+    }
+
+    add("eth",   14);
+    add("vlan",   4);
+    add("ip",    20);
+    add("tcp",   20);
+    add("udp",    8);
+    add("vxlan", 50);
+    add("ipsec", 32);
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("overhead").textContent = total - payload;
+}
+</script>
+
+</body>
+</html>
